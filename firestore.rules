@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // จำกัดให้อ่าน/เขียนได้เฉพาะ collection ของแอปนี้เท่านั้น
+    match /fess07_entries/{docId} {
+      allow read, write: if true;
+      // หมายเหตุ: กติกานี้ยังเปิดสาธารณะ (ไม่มี Firebase Auth) —
+      // การป้องกันหลักคือรหัสผ่านหน้าเว็บ (cookie ฝั่งเซิร์ฟเวอร์)
+      // ถ้าต้องการความปลอดภัยสูงขึ้น ให้เพิ่ม Firebase App Check
+      // หรือย้าย read/write ไปทำผ่าน API route ที่ตรวจคุกกี้ล็อกอินก่อน
+    }
+  }
+}
